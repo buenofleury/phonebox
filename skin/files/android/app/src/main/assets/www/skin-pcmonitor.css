@@ -1,0 +1,44 @@
+/* PC Monitor skin for the PhoneBox panel (https://github.com/ersinkoc/phonebox, MIT).
+   Loaded after every PhoneBox stylesheet by skin/apply.ps1. It only restyles the Default theme, so every other
+   theme in Settings › Display stays as PhoneBox ships it. Colours come from PC Monitor's src/index.css (.dark). */
+
+@font-face { font-family: "Geist"; src: url("fonts/Geist.ttf") format("truetype"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Geist Mono"; src: url("fonts/GeistMono.ttf") format("truetype"); font-weight: 100 900; font-display: swap; }
+
+/* the System font choice (no data-font-style) uses Geist; Rounded, Serif and Mono keep PhoneBox's stacks */
+:root:not([data-font-style="rounded"]):not([data-font-style="serif"]):not([data-font-style="mono"]) {
+  --panel-font: Geist, "Segoe UI", Roboto, system-ui, sans-serif;
+}
+
+body[data-theme="default"] {
+  --bg: #0a0a0b;
+  --card-rgb: 255, 255, 255;
+  --card-alpha: .03;
+  --card-hi: rgba(255, 255, 255, 0.06);
+  --line: #26262a;
+  --text: #f4f4f5;
+  --muted: #8b8b94;
+  --dim: #63636b;
+  --cpu: #6a5cff;
+  --gpu: #ff3da5;
+  --ram: #6a5cff;
+  --swap: #ff3da5;
+  --disk: #8b8b94;
+  --net: #22d3ee;
+  --up: #ffb800;
+  --ok: #3bf08c;
+  --err: #f87171;
+  --warn: #ffb800;
+  --info: #22d3ee;
+  --ping: #22d3ee;
+  --gputemp: #ff5a1f;
+  --hotspot: #f87171;
+  --gpupower: #ffb800;
+  --gpuclock: #6a5cff;
+  --cputemp: #ff3da5;
+  --cpupower: #3bf08c;
+  background-color: #0a0a0b;
+}
+
+/* PC Monitor is flat: no coloured glow behind the pages */
+body[data-theme="default"]::before { display: none; }
