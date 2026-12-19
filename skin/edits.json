@@ -1,77 +1,180 @@
 {
   "comment": "Each edit replaces the exact text 'find' with 'replace' in 'file', and 'find' must occur exactly 'count' times. When PhoneBox changes an anchor, skin/apply.ps1 stops and names it. Paths are relative to the repository root.",
   "edits": [
-    { "why": "browser tab title", "file": "android/app/src/main/assets/www/index.html", "count": 1,
+    {
+      "why": "browser tab title",
+      "file": "android/app/src/main/assets/www/index.html",
+      "count": 1,
       "find": "<title>PhoneBox</title>",
-      "replace": "<title>PC Monitor</title>" },
-    { "why": "name under the Home Screen icon (iPhone)", "file": "android/app/src/main/assets/www/index.html", "count": 1,
+      "replace": "<title>PC Monitor</title>"
+    },
+    {
+      "why": "name under the Home Screen icon (iPhone)",
+      "file": "android/app/src/main/assets/www/index.html",
+      "count": 1,
       "find": "<meta name=\"apple-mobile-web-app-title\" content=\"PhoneBox\">",
-      "replace": "<meta name=\"apple-mobile-web-app-title\" content=\"PC Monitor\">" },
-    { "why": "status bar colour", "file": "android/app/src/main/assets/www/index.html", "count": 1,
+      "replace": "<meta name=\"apple-mobile-web-app-title\" content=\"PC Monitor\">"
+    },
+    {
+      "why": "status bar colour",
+      "file": "android/app/src/main/assets/www/index.html",
+      "count": 1,
       "find": "<meta name=\"theme-color\" content=\"#06080b\">",
-      "replace": "<meta name=\"theme-color\" content=\"#0a0a0b\">" },
-    { "why": "load the skin's stylesheet after PhoneBox's own", "file": "android/app/src/main/assets/www/index.html", "count": 1,
+      "replace": "<meta name=\"theme-color\" content=\"#0a0a0b\">"
+    },
+    {
+      "why": "load the skin's stylesheet after PhoneBox's own",
+      "file": "android/app/src/main/assets/www/index.html",
+      "count": 1,
       "find": "<link rel=\"stylesheet\" href=\"safe-gfx.css\">",
-      "replace": "<link rel=\"stylesheet\" href=\"safe-gfx.css\">\n<link rel=\"stylesheet\" href=\"skin-pcmonitor.css\">" },
-
-    { "why": "default accent (page dots, highlights): PC Monitor violet instead of teal", "file": "android/app/src/main/assets/www/main.js", "count": 1,
+      "replace": "<link rel=\"stylesheet\" href=\"safe-gfx.css\">\n<link rel=\"stylesheet\" href=\"skin-pcmonitor.css\">"
+    },
+    {
+      "why": "default accent (page dots, highlights): PC Monitor violet instead of teal",
+      "file": "android/app/src/main/assets/www/main.js",
+      "count": 1,
       "find": "export let DEFAULT_AMBIENT = '45, 212, 191';",
-      "replace": "export let DEFAULT_AMBIENT = '106, 92, 255';" },
-    { "why": "default accent when the stock colour is chosen", "file": "android/app/src/main/assets/www/main.js", "count": 1,
+      "replace": "export let DEFAULT_AMBIENT = '106, 92, 255';"
+    },
+    {
+      "why": "default accent when the stock colour is chosen",
+      "file": "android/app/src/main/assets/www/main.js",
+      "count": 1,
       "find": "quietAccent || '45, 212, 191');",
-      "replace": "quietAccent || '106, 92, 255');" },
-
-    { "why": "pairing page, English", "file": "android/app/src/main/assets/www/locale-zz-browser-panel.js", "count": 1,
+      "replace": "quietAccent || '106, 92, 255');"
+    },
+    {
+      "why": "pairing page, English",
+      "file": "android/app/src/main/assets/www/locale-zz-browser-panel.js",
+      "count": 1,
       "find": "On the computer, open PhoneBox Settings ›",
-      "replace": "On the computer, open PC Monitor Settings ›" },
-    { "why": "pairing page, Brazilian Portuguese", "file": "android/app/src/main/assets/www/locale-zz-browser-panel.js", "count": 1,
+      "replace": "On the computer, open PC Monitor Settings ›"
+    },
+    {
+      "why": "pairing page, Brazilian Portuguese",
+      "file": "android/app/src/main/assets/www/locale-zz-browser-panel.js",
+      "count": 1,
       "find": "No computador, abra PhoneBox Configurações ›",
-      "replace": "No computador, abra PC Monitor Configurações ›" },
-
-    { "why": "first-run guide title, English", "file": "android/app/src/main/assets/www/locale-zz-setup-guide.js", "count": 1,
+      "replace": "No computador, abra PC Monitor Configurações ›"
+    },
+    {
+      "why": "first-run guide title, English",
+      "file": "android/app/src/main/assets/www/locale-zz-setup-guide.js",
+      "count": 1,
       "find": "\"s.guide.title\": \"Set up PhoneBox\"",
-      "replace": "\"s.guide.title\": \"Set up PC Monitor\"" },
-    { "why": "first-run guide title, Portuguese (pt and pt-BR)", "file": "android/app/src/main/assets/www/locale-zz-setup-guide.js", "count": 2,
+      "replace": "\"s.guide.title\": \"Set up PC Monitor\""
+    },
+    {
+      "why": "first-run guide title, Portuguese (pt and pt-BR)",
+      "file": "android/app/src/main/assets/www/locale-zz-setup-guide.js",
+      "count": 2,
       "find": "\"s.guide.title\": \"Configurar o PhoneBox\"",
-      "replace": "\"s.guide.title\": \"Configurar o PC Monitor\"" },
-
-    { "why": "settings page title", "file": "agent/PhoneBox.Agent/settings.html", "count": 1,
+      "replace": "\"s.guide.title\": \"Configurar o PC Monitor\""
+    },
+    {
+      "why": "settings page title",
+      "file": "agent/PhoneBox.Agent/settings.html",
+      "count": 1,
       "find": "<title>PhoneBox Settings</title>",
-      "replace": "<title>PC Monitor Settings</title>" },
-    { "why": "settings header: name and the credit to PhoneBox", "file": "agent/PhoneBox.Agent/settings.html", "count": 1,
+      "replace": "<title>PC Monitor Settings</title>"
+    },
+    {
+      "why": "settings header: name and the credit to PhoneBox",
+      "file": "agent/PhoneBox.Agent/settings.html",
+      "count": 1,
       "find": "<h1>PhoneBox</h1><span class=\"ver\" id=\"ver\"></span>",
-      "replace": "<h1>PC Monitor</h1><span class=\"ver\" id=\"ver\"></span><a class=\"skin-credit\" href=\"https://github.com/ersinkoc/phonebox\" target=\"_blank\" rel=\"noopener\" title=\"PC Monitor é uma versão não oficial do PhoneBox, com outra aparência.\">baseado no PhoneBox de Ersin Koç (MIT) · versão não oficial</a>" },
-    { "why": "settings page colours (PC Monitor palette) and the credit's style", "file": "agent/PhoneBox.Agent/settings.html", "count": 1,
+      "replace": "<h1>PC Monitor</h1><span class=\"ver\" id=\"ver\"></span><a class=\"skin-credit\" href=\"https://github.com/ersinkoc/phonebox\" target=\"_blank\" rel=\"noopener\" title=\"PC Monitor é uma versão não oficial do PhoneBox, com outra aparência.\">baseado no PhoneBox de Ersin Koç (MIT) · versão não oficial</a>"
+    },
+    {
+      "why": "settings page colours (PC Monitor palette) and the credit's style",
+      "file": "agent/PhoneBox.Agent/settings.html",
+      "count": 1,
       "find": "<header id=\"hdr\">",
-      "replace": "<style id=\"skin-pcmonitor\">:root { --accent: #4f46e5; --accent-ink: #ffffff; } @media (prefers-color-scheme: dark) { :root:not([data-theme=\"light\"]) { --bg: #0a0a0b; --panel: #121214; --panel-2: #1a1a1d; --line: #26262a; --text: #f4f4f5; --muted: #8b8b94; --accent: #6a5cff; --accent-ink: #ffffff; } } :root[data-theme=\"dark\"] { --bg: #0a0a0b; --panel: #121214; --panel-2: #1a1a1d; --line: #26262a; --text: #f4f4f5; --muted: #8b8b94; --accent: #6a5cff; --accent-ink: #ffffff; } #hdr h1 { white-space: nowrap; } .skin-credit { font-size: 12px; color: var(--muted); text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; } .skin-credit:hover { color: var(--text); text-decoration: underline; }</style>\n<header id=\"hdr\">" },
-
-    { "why": "updates come from the fork, whose releases carry the skin", "file": "agent/PhoneBox.Agent/Config.cs", "count": 1,
+      "replace": "<style id=\"skin-pcmonitor\">:root { --accent: #4f46e5; --accent-ink: #ffffff; } @media (prefers-color-scheme: dark) { :root:not([data-theme=\"light\"]) { --bg: #0a0a0b; --panel: #121214; --panel-2: #1a1a1d; --line: #26262a; --text: #f4f4f5; --muted: #8b8b94; --accent: #6a5cff; --accent-ink: #ffffff; } } :root[data-theme=\"dark\"] { --bg: #0a0a0b; --panel: #121214; --panel-2: #1a1a1d; --line: #26262a; --text: #f4f4f5; --muted: #8b8b94; --accent: #6a5cff; --accent-ink: #ffffff; } #hdr h1 { white-space: nowrap; } .skin-credit { font-size: 12px; color: var(--muted); text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; } .skin-credit:hover { color: var(--text); text-decoration: underline; }</style>\n<header id=\"hdr\">"
+    },
+    {
+      "why": "updates come from the fork, whose releases carry the skin",
+      "file": "agent/PhoneBox.Agent/Config.cs",
+      "count": 1,
       "find": "public string Repo { get; set; } = \"ersinkoc/phonebox\";",
-      "replace": "public string Repo { get; set; } = \"buenofleury/phonebox\";" },
-    { "why": "updates: fallback for an empty value", "file": "agent/PhoneBox.Agent/Config.cs", "count": 1,
+      "replace": "public string Repo { get; set; } = \"buenofleury/phonebox\";"
+    },
+    {
+      "why": "updates: fallback for an empty value",
+      "file": "agent/PhoneBox.Agent/Config.cs",
+      "count": 1,
       "find": "if (string.IsNullOrWhiteSpace(c.Updates.Repo)) c.Updates.Repo = \"ersinkoc/phonebox\";",
-      "replace": "if (string.IsNullOrWhiteSpace(c.Updates.Repo)) c.Updates.Repo = \"buenofleury/phonebox\";" },
-    { "why": "updates: the settings page's default", "file": "agent/PhoneBox.Agent/settings.html", "count": 1,
+      "replace": "if (string.IsNullOrWhiteSpace(c.Updates.Repo)) c.Updates.Repo = \"buenofleury/phonebox\";"
+    },
+    {
+      "why": "updates: the settings page's default",
+      "file": "agent/PhoneBox.Agent/settings.html",
+      "count": 1,
       "find": "cfg.updates ??= { auto: true, repo: 'ersinkoc/phonebox' };",
-      "replace": "cfg.updates ??= { auto: true, repo: 'buenofleury/phonebox' };" },
-    { "why": "updates: the repository shown in settings", "file": "agent/PhoneBox.Agent/settings.html", "count": 1,
+      "replace": "cfg.updates ??= { auto: true, repo: 'buenofleury/phonebox' };"
+    },
+    {
+      "why": "updates: the repository shown in settings",
+      "file": "agent/PhoneBox.Agent/settings.html",
+      "count": 1,
       "find": "$('updRepo').textContent = cfg.updates?.repo || 'ersinkoc/phonebox';",
-      "replace": "$('updRepo').textContent = cfg.updates?.repo || 'buenofleury/phonebox';" },
-    { "why": "the setup script installs the fork's releases", "file": "setup.ps1", "count": 1,
+      "replace": "$('updRepo').textContent = cfg.updates?.repo || 'buenofleury/phonebox';"
+    },
+    {
+      "why": "the setup script installs the fork's releases",
+      "file": "setup.ps1",
+      "count": 1,
       "find": "$Repo = 'ersinkoc/phonebox'",
-      "replace": "$Repo = 'buenofleury/phonebox'" },
-
-    { "why": "tray tooltip, English", "file": "agent/PhoneBox.Agent/TrayStrings.resx", "count": 1,
+      "replace": "$Repo = 'buenofleury/phonebox'"
+    },
+    {
+      "why": "tray tooltip, English",
+      "file": "agent/PhoneBox.Agent/TrayStrings.resx",
+      "count": 1,
       "find": "<value>PhoneBox — phone connected</value>",
-      "replace": "<value>PC Monitor — phone connected</value>" },
-    { "why": "tray tooltip, English", "file": "agent/PhoneBox.Agent/TrayStrings.resx", "count": 1,
+      "replace": "<value>PC Monitor — phone connected</value>"
+    },
+    {
+      "why": "tray tooltip, English",
+      "file": "agent/PhoneBox.Agent/TrayStrings.resx",
+      "count": 1,
       "find": "<value>PhoneBox — waiting for phone</value>",
-      "replace": "<value>PC Monitor — waiting for phone</value>" },
-    { "why": "tray tooltip, Brazilian Portuguese", "file": "agent/PhoneBox.Agent/TrayStrings.pt-BR.resx", "count": 1,
+      "replace": "<value>PC Monitor — waiting for phone</value>"
+    },
+    {
+      "why": "tray tooltip, Brazilian Portuguese",
+      "file": "agent/PhoneBox.Agent/TrayStrings.pt-BR.resx",
+      "count": 1,
       "find": "<value>PhoneBox — telefone conectado</value>",
-      "replace": "<value>PC Monitor — telefone conectado</value>" },
-    { "why": "tray tooltip, Brazilian Portuguese", "file": "agent/PhoneBox.Agent/TrayStrings.pt-BR.resx", "count": 1,
+      "replace": "<value>PC Monitor — telefone conectado</value>"
+    },
+    {
+      "why": "tray tooltip, Brazilian Portuguese",
+      "file": "agent/PhoneBox.Agent/TrayStrings.pt-BR.resx",
+      "count": 1,
       "find": "<value>PhoneBox — esperando por telefone</value>",
-      "replace": "<value>PC Monitor — esperando por telefone</value>" }
+      "replace": "<value>PC Monitor — esperando por telefone</value>"
+    },
+    {
+      "why": "PC Monitor page templates (Sistema, IA, Controle) ahead of PhoneBox's own",
+      "file": "agent/PhoneBox.Agent/templates.json",
+      "count": 1,
+      "find": "  {\"id\": \"home\", \"title\": \"Home\",",
+      "replace": "  {\"id\": \"pcm-system\", \"title\": \"Sistema\", \"icon\": \"\\ud83d\\udcbb\", \"desc\": \"PC Monitor: CPU, GPU, mem\\u00f3ria e rede, com gr\\u00e1ficos.\", \"widgets\": [{\"type\": \"stat\", \"x\": 0, \"y\": 0, \"w\": 3, \"h\": 1, \"options\": {\"metric\": \"cpu\"}}, {\"type\": \"stat\", \"x\": 3, \"y\": 0, \"w\": 3, \"h\": 1, \"options\": {\"metric\": \"gpu\"}}, {\"type\": \"stat\", \"x\": 6, \"y\": 0, \"w\": 3, \"h\": 1, \"options\": {\"metric\": \"ram\"}}, {\"type\": \"stat\", \"x\": 9, \"y\": 0, \"w\": 3, \"h\": 1, \"options\": {\"metric\": \"net\"}}, {\"type\": \"chart\", \"x\": 0, \"y\": 1, \"w\": 6, \"h\": 3, \"options\": {\"metrics\": [\"cpu\"]}}, {\"type\": \"chart\", \"x\": 6, \"y\": 1, \"w\": 6, \"h\": 3, \"options\": {\"metrics\": [\"gpu\"]}}, {\"type\": \"meters\", \"x\": 0, \"y\": 4, \"w\": 6, \"h\": 2}, {\"type\": \"chart\", \"x\": 6, \"y\": 4, \"w\": 6, \"h\": 2, \"options\": {\"metrics\": [\"down\", \"up\"]}}]},\n  {\"id\": \"pcm-ai\", \"title\": \"IA\", \"icon\": \"\\u2733\\ufe0f\", \"desc\": \"PC Monitor: sess\\u00f5es do Claude Code e cotas de IA.\", \"widgets\": [{\"type\": \"sessions\", \"x\": 0, \"y\": 0, \"w\": 6, \"h\": 6}, {\"type\": \"quotas\", \"x\": 6, \"y\": 0, \"w\": 6, \"h\": 6, \"options\": {\"providers\": [\"claude\"], \"pageSize\": 1}}]},\n  {\"id\": \"pcm-control\", \"title\": \"Controle\", \"icon\": \"\\ud83c\\udf9b\\ufe0f\", \"desc\": \"PC Monitor: m\\u00fasica, volume, microfone e atalhos.\", \"widgets\": [{\"type\": \"media\", \"x\": 0, \"y\": 0, \"w\": 6, \"h\": 3}, {\"type\": \"volume\", \"x\": 0, \"y\": 3, \"w\": 3, \"h\": 3}, {\"type\": \"microphone\", \"x\": 3, \"y\": 3, \"w\": 3, \"h\": 3}, {\"type\": \"shortcuts\", \"x\": 6, \"y\": 0, \"w\": 6, \"h\": 6, \"options\": {\"columns\": 3}}]},\n  {\"id\": \"home\", \"title\": \"Home\","
+    },
+    {
+      "why": "first run: the PC Monitor pages first, PhoneBox's pages kept but switched off (Processes stays on)",
+      "file": "agent/PhoneBox.Agent/config.default.json",
+      "count": 1,
+      "find": "    { \"template\": \"home\" },\n    { \"template\": \"ai\" },\n    { \"template\": \"work\" },\n    { \"template\": \"system\" },\n    { \"template\": \"procs\" },\n    { \"template\": \"deck\" },\n    { \"template\": \"music\" },",
+      "replace": "    { \"template\": \"pcm-system\" },\n    { \"template\": \"pcm-ai\" },\n    { \"template\": \"pcm-control\" },\n    { \"template\": \"procs\" },\n    { \"template\": \"home\", \"enabled\": false },\n    { \"template\": \"ai\", \"enabled\": false },\n    { \"template\": \"work\", \"enabled\": false },\n    { \"template\": \"system\", \"enabled\": false },\n    { \"template\": \"deck\", \"enabled\": false },\n    { \"template\": \"music\", \"enabled\": false },"
+    },
+    {
+      "why": "the setup guide's \"keep the default pages\" look follows config.default.json",
+      "file": "agent/PhoneBox.Agent/settings.html",
+      "count": 1,
+      "find": "const SHIPPED_PAGES = [['home', true], ['ai', true], ['work', true], ['system', true], ['procs', true], ['deck', true], ['music', true], ['focus', false], ['world', false]];",
+      "replace": "const SHIPPED_PAGES = [['pcm-system', true], ['pcm-ai', true], ['pcm-control', true], ['procs', true], ['home', false], ['ai', false], ['work', false], ['system', false], ['deck', false], ['music', false], ['focus', false], ['world', false]];"
+    }
   ]
 }

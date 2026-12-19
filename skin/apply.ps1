@@ -79,14 +79,18 @@ foreach ($group in ($edits | Group-Object -Property file)) {
   $bom = $bytes.Length -ge 3 -and $bytes[0] -eq 0xEF -and $bytes[1] -eq 0xBB -and $bytes[2] -eq 0xBF
   $text = $utf8.GetString($bytes, $(if ($bom) { 3 } else { 0 }), $bytes.Length - $(if ($bom) { 3 } else { 0 }))
   $changed = $false
+  # edits.json writes line breaks as \n; a working copy checked out with CRLF (git's autocrlf on Windows) gets them as \r\n
+  $crlf = $text.Contains("`r`n")
   foreach ($e in $group.Group) {
     $want = [int]$e.count
-    $nFind = Get-Count $text $e.find
-    $nRepl = Get-Count $text $e.replace
-    $inside = if ($e.replace.Contains($e.find)) { $nRepl } else { 0 }
+    $find = $e.find; $repl = $e.replace
+    if ($crlf) { $find = $find.Replace("`r`n", "`n").Replace("`n", "`r`n"); $repl = $repl.Replace("`r`n", "`n").Replace("`n", "`r`n") }
+    $nFind = Get-Count $text $find
+    $nRepl = Get-Count $text $repl
+    $inside = if ($repl.Contains($find)) { $nRepl } else { 0 }
     if ($nRepl -eq $want -and ($nFind - $inside) -eq 0) { $already++; continue }
     if ($nFind -eq $want -and $nRepl -eq 0) {
-      $text = $text.Replace($e.find, $e.replace); $changed = $true; $applied++; continue
+      $text = $text.Replace($find, $repl); $changed = $true; $applied++; continue
     }
     $problems.Add("$($group.Name) [$($e.why)]: anchor found $nFind time(s), expected $want; skinned text found $nRepl time(s)")
   }
