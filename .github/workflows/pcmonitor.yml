@@ -1,0 +1,171 @@
+name: pcmonitor
+
+# The PC Monitor skin's robot (see skin/README.md). Every 3 hours it asks whether PhoneBox has published a release this
+# fork has not. If so, it builds that release's own source (the upstream tag, not this fork's main) with skin/ from this
+# fork's main on top, runs PhoneBox's tests, and publishes the Windows agent with the same file names and SHA256SUMS
+# PhoneBox uses, so an agent with the skin updates itself from this fork.
+#
+# Run it by hand (Actions > pcmonitor > Run workflow) to publish a fix to the skin alone: with "skin fix" ticked it
+# builds the newest PhoneBox release again as version X.Y.Z.N, which agents take as newer than X.Y.Z.
+#
+# When an anchor of skin/edits.json no longer matches PhoneBox's code, it opens an issue and publishes nothing.
+on:
+  schedule:
+    - cron: '23 */3 * * *'
+  workflow_dispatch:
+    inputs:
+      skin_fix:
+        description: Publish a fix to the skin alone (version X.Y.Z.N on the newest PhoneBox release)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pcmonitor
+  cancel-in-progress: false
+
+env:
+  UPSTREAM: ersinkoc/phonebox
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      upstream: ${{ steps.p.outputs.upstream }}
+      version: ${{ steps.p.outputs.version }}
+      build: ${{ steps.p.outputs.build }}
+    steps:
+      - id: p
+        name: What to build
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SKIN_FIX: ${{ inputs.skin_fix && 'true' || 'false' }}
+        run: |
+          set -euo pipefail
+          tag=$(gh api "repos/$UPSTREAM/releases/latest" --jq .tag_name)
+          [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::unexpected PhoneBox tag '$tag'"; exit 1; }
+          up=${tag#v}
+          ours=$(gh release list -R "$GITHUB_REPOSITORY" --limit 200 --json tagName --jq '.[].tagName')
+          build=false; version=$up
+          if ! grep -qxF "v$up" <<<"$ours"; then
+            build=true
+          elif [ "$SKIN_FIX" = true ]; then
+            n=$(grep -E "^v${up//./\\.}\.[0-9]+$" <<<"$ours" | sed 's/.*\.//' | sort -n | tail -n1 || true)
+            version="$up.$(( ${n:-0} + 1 ))"; build=true
+          fi
+          echo "PhoneBox latest: $tag · build: $build · version: $version"
+          { echo "upstream=$tag"; echo "version=$version"; echo "build=$build"; } >> "$GITHUB_OUTPUT"
+
+  agent:
+    needs: plan
+    if: needs.plan.outputs.build == 'true'
+    strategy:
+      fail-fast: true
+      matrix:
+        include:
+          - { os: windows-latest, rid: win-x64, tests: true }
+          - { os: windows-11-arm, rid: win-arm64, tests: false }
+    runs-on: ${{ matrix.os }}
+    permissions:
+      contents: read
+      issues: write
+    env:
+      V: ${{ needs.plan.outputs.version }}
+    steps:
+      - name: PhoneBox's release source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ${{ env.UPSTREAM }}
+          ref: ${{ needs.plan.outputs.upstream }}
+          path: src
+          persist-credentials: false
+      - name: The skin (this fork)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: fork
+          sparse-checkout: skin
+          persist-credentials: false
+      - name: Apply the skin
+        id: skin
+        shell: pwsh
+        run: |
+          Copy-Item -Recurse fork/skin src/skin
+          ./src/skin/apply.ps1 *>&1 | Tee-Object -FilePath skin.log
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+      - name: Open an issue when an anchor broke
+        if: failure() && steps.skin.outcome == 'failure' && matrix.tests
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.plan.outputs.upstream }}
+        shell: bash
+        run: |
+          title="Skin does not apply to PhoneBox $TAG"
+          if gh issue list -R "$GITHUB_REPOSITORY" --state open --search "\"$title\" in:title" --json number --jq '.[0].number' | grep -q .; then exit 0; fi
+          { echo "skin/apply.ps1 stopped on PhoneBox $TAG, so nothing was published."; echo; echo '```'; cat skin.log; echo '```';
+            echo; echo "Fix skin/edits.json (or skin/files) on main, then run the workflow again. Run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"; } > body.md
+          gh issue create -R "$GITHUB_REPOSITORY" --title "$title" --body-file body.md
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: 10.0.x
+      - name: PhoneBox's unit tests
+        if: matrix.tests
+        working-directory: src
+        run: dotnet test agent/PhoneBox.Agent.Tests --nologo
+      - name: Publish (self-contained, single file, as PhoneBox does)
+        working-directory: src
+        run: dotnet publish agent/PhoneBox.Agent -c Release -f net10.0-windows10.0.19041.0 -r ${{ matrix.rid }} --self-contained true -p:PublishSingleFile=true -p:Version=${{ env.V }} -o out --nologo
+      - name: Smoke-test the published agent
+        working-directory: src
+        shell: pwsh
+        run: |
+          python tools/smoke-agent.py out/PhoneBoxAgent.exe --version '${{ env.V }}'
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+      - name: Zip
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force dist | Out-Null
+          Compress-Archive -Path src/out/* -DestinationPath "dist/PhoneBoxAgent-$env:V-${{ matrix.rid }}.zip"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: agent-${{ matrix.rid }}
+          path: dist/*.zip
+          if-no-files-found: error
+
+  publish:
+    needs: [plan, agent]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      V: ${{ needs.plan.outputs.version }}
+      TAG: ${{ needs.plan.outputs.upstream }}
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          path: dist
+          pattern: agent-*
+          merge-multiple: true
+      - name: Checksums
+        working-directory: dist
+        run: |
+          set -euo pipefail
+          test -f "PhoneBoxAgent-$V-win-x64.zip"
+          test -f "PhoneBoxAgent-$V-win-arm64.zip"
+          sha256sum *.zip > "SHA256SUMS-$V.txt"
+          cat "SHA256SUMS-$V.txt"
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          up=${TAG#v}
+          cat > notes.md <<EOF
+          PC Monitor $V: [PhoneBox $up](https://github.com/$UPSTREAM/releases/tag/$TAG) by Ersin Koç (MIT) with the PC Monitor skin. Unofficial build.
+
+          - What's new in PhoneBox $up: see its [release notes](https://github.com/$UPSTREAM/releases/tag/$TAG).
+          - Built from PhoneBox's \`$TAG\` source with \`skin/\` at $GITHUB_SHA on top. Windows only (x64 and ARM64), not code-signed: SmartScreen may warn.
+          - An agent with the skin updates itself from this repository.
+          EOF
+          gh release create "v$V" dist/* -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "PC Monitor $V (PhoneBox $up)" --notes-file notes.md --latest

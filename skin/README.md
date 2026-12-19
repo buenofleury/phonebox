@@ -26,6 +26,21 @@ skin/apply.ps1          # apply (running it again changes nothing)
 skin/apply.ps1 -Reset   # restore PhoneBox's files from git
 ```
 
+## Releases
+
+The robot is `.github/workflows/pcmonitor.yml`. It runs every 3 hours and can also be run by hand.
+
+1. It asks for PhoneBox's latest published release (say `v0.11.9`).
+2. If this fork has no `v0.11.9` yet, it builds that tag's source, not this fork's `main`, which may carry PhoneBox
+   commits that are not released yet. It applies `skin/` from this fork's `main` on top.
+3. It runs PhoneBox's tests and publishes `PhoneBoxAgent-<v>-win-x64.zip`, `-win-arm64.zip` and `SHA256SUMS-<v>.txt`.
+   These are the names PhoneBox's updater looks for, so an installed agent updates itself from here.
+
+There is no merge, so there are no conflicts. If an anchor broke, the robot opens an issue and publishes nothing.
+For a fix to the skin alone, run the workflow by hand with **skin fix** ticked. It publishes `X.Y.Z.1`, `X.Y.Z.2`
+and so on, and agents take those as newer than `X.Y.Z`. PhoneBox's own workflows are disabled in this fork, because
+they need PhoneBox's signing secrets.
+
 ## What stays PhoneBox
 
 Internal names are not changed. That covers the `PhoneBoxAgent` executable, the `%APPDATA%\PhoneBox` folder, ports
